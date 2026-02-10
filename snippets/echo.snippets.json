@@ -1,0 +1,119 @@
+{
+  "IF Block": {
+    "prefix": "#if",
+    "body": [
+      "[#IF {{${1:variable}}} #${2:equals}(${3:value})]",
+      "\t$0",
+      "[END IF]"
+    ],
+    "description": "Conditional IF block"
+  },
+  "IF-ELSE Block": {
+    "prefix": "#ifelse",
+    "body": [
+      "[#IF {{${1:variable}}} #${2:equals}(${3:value})]",
+      "\t$4",
+      "[ELSE]",
+      "\t$0",
+      "[END IF]"
+    ],
+    "description": "Conditional IF-ELSE block"
+  },
+  "ELSE IF": {
+    "prefix": "#elif",
+    "body": [
+      "[ELSE IF {{${1:variable}}} #${2:equals}(${3:value})]",
+      "\t$0"
+    ],
+    "description": "ELSE IF clause"
+  },
+  "SECTION Block": {
+    "prefix": "#section",
+    "body": [
+      "[#SECTION name=\"${1:name}\"]",
+      "\t$0",
+      "[END SECTION]"
+    ],
+    "description": "Reusable section definition"
+  },
+  "IMPORT": {
+    "prefix": "#import",
+    "body": "[#IMPORT ${1:./path/to/file.echo}]",
+    "description": "Import another Echo template"
+  },
+  "INCLUDE": {
+    "prefix": "#include",
+    "body": "[#INCLUDE ${1:section_name}]",
+    "description": "Include a defined section"
+  },
+  "Context": {
+    "prefix": "#context",
+    "body": "#context(${1:path})",
+    "description": "Reference a file or image from Context Store"
+  },
+  "Variable": {
+    "prefix": "#var",
+    "body": "{{${1:variable}}}",
+    "description": "Variable reference"
+  },
+  "Variable with Default": {
+    "prefix": "#vardef",
+    "body": "{{${1:variable} ?? \"${2:default}\"}}",
+    "description": "Variable reference with default value"
+  },
+  "Comment": {
+    "prefix": "#comment",
+    "body": "[#-- ${1:comment} --]",
+    "description": "Block comment"
+  },
+  "Equals Operator": {
+    "prefix": "#equals",
+    "body": "#equals(${1:value})",
+    "description": "Exact equality check (case-insensitive for strings)"
+  },
+  "Contains Operator": {
+    "prefix": "#contains",
+    "body": "#contains(${1:value})",
+    "description": "Check if string or array contains value"
+  },
+  "Matches Operator": {
+    "prefix": "#matches",
+    "body": "#matches(${1:pattern})",
+    "description": "Regex pattern matching"
+  },
+  "In Operator": {
+    "prefix": "#in",
+    "body": "#in(${1:value1,value2})",
+    "description": "Check if value is in a comma-separated list"
+  },
+  "Greater Than": {
+    "prefix": "#gt",
+    "body": "#gt(${1:number})",
+    "description": "Greater than comparison"
+  },
+  "Greater Than or Equal": {
+    "prefix": "#gte",
+    "body": "#gte(${1:number})",
+    "description": "Greater than or equal comparison"
+  },
+  "Less Than": {
+    "prefix": "#lt",
+    "body": "#lt(${1:number})",
+    "description": "Less than comparison"
+  },
+  "Less Than or Equal": {
+    "prefix": "#lte",
+    "body": "#lte(${1:number})",
+    "description": "Less than or equal comparison"
+  },
+  "Exists Operator": {
+    "prefix": "#exists",
+    "body": "#exists",
+    "description": "Check if variable is defined and not empty"
+  },
+  "AI Judge Operator": {
+    "prefix": "#ai_judge",
+    "body": "#ai_judge(${1:Is this appropriate?})",
+    "description": "LLM-evaluated boolean condition"
+  }
+}

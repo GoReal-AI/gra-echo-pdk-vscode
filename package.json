@@ -1,0 +1,83 @@
+{
+  "name": "echo-pdk",
+  "displayName": "Echo PDK",
+  "description": "Language support for Echo DSL - dynamic prompt templating language",
+  "version": "0.1.0",
+  "publisher": "goreal-ai",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GoReal-AI/gra-echo-pdk-vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Linters"
+  ],
+  "keywords": [
+    "echo",
+    "pdk",
+    "prompt",
+    "dsl",
+    "template",
+    "ai"
+  ],
+  "activationEvents": [
+    "onLanguage:echo"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "echo",
+        "aliases": [
+          "Echo",
+          "echo"
+        ],
+        "extensions": [
+          ".echo",
+          ".echo.md"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/echo-light.png",
+          "dark": "./icons/echo-dark.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "echo",
+        "scopeName": "source.echo",
+        "path": "./syntaxes/echo.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "echo",
+        "path": "./snippets/echo.snippets.json"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": "echo.config.json",
+        "url": "./schemas/echo.config.schema.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
